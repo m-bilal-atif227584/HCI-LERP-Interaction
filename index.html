@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Lerp Mouse Interaction</title>
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: #111;
+    }
+    .circle {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #00ffcc;
+      position: absolute;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+
+<div class="circle"></div>
+
+<script>
+const circle = document.querySelector(".circle");
+
+let mouse = { x: window.innerWidth/2, y: window.innerHeight/2 };
+let pos = { x: mouse.x, y: mouse.y };
+
+const lerp = (start, end, t) => start + (end - start) * t;
+
+window.addEventListener("mousemove", (e) => {
+  mouse.x = e.clientX;
+  mouse.y = e.clientY;
+});
+
+function animate() {
+  pos.x = lerp(pos.x, mouse.x, 0.1);
+  pos.y = lerp(pos.y, mouse.y, 0.1);
+
+  circle.style.transform = `translate(${pos.x}px, ${pos.y}px)`;
+
+  requestAnimationFrame(animate);
+}
+
+animate();
+</script>
+
+</body>
+</html>
